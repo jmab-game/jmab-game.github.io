@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gestion des salles de jeux</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎮%3C/text%3E%3C/svg%3E">
+<title>Casionline drc</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2718%27 fill=%27%231e3a5f%27/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f3f5fa;--card:#fff;--tx:#161b26;--mut:#667085;--ln:#e3e7ef;--ac:#4f46e5;--ac2:#06b6d4;--ok:#12805c;--ko:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e121a;--card:#171c27;--tx:#e9edf4;--mut:#93a0b4;--ln:#262d3b;--ac:#7c83ff;--ac2:#22d3ee;--ok:#4ade9d;--ko:#ff8a80}}
-:root[data-theme="dark"]{--bg:#0e121a;--card:#171c27;--tx:#e9edf4;--mut:#93a0b4;--ln:#262d3b;--ac:#7c83ff;--ac2:#22d3ee;--ok:#4ade9d;--ko:#ff8a80}
+:root{--bg:#f5f6f8;--card:#fff;--tx:#161b26;--mut:#667085;--ln:#e3e7ef;--ac:#1e3a5f;--ac2:#2f5d8c;--ok:#12805c;--ko:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e121a;--card:#171c27;--tx:#e9edf4;--mut:#93a0b4;--ln:#262d3b;--ac:#4f7fb8;--ac2:#6b9bd1;--ok:#4ade9d;--ko:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0e121a;--card:#171c27;--tx:#e9edf4;--mut:#93a0b4;--ln:#262d3b;--ac:#4f7fb8;--ac2:#6b9bd1;--ok:#4ade9d;--ko:#ff8a80}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:150px}
@@ -34,10 +34,14 @@ button.nav{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left
 .b{max-width:80%;padding:8px 12px;border-radius:16px;margin:6px 0;width:fit-content}.b small{display:block;opacity:.7;font-size:.7rem}.me{margin-left:auto;background:var(--ac);color:#fff}.th{background:var(--card);border:1px solid var(--ln)}
 .comp{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px 12px;background:var(--bg);border-top:1px solid var(--ln)}
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
-#nav button{flex:1;background:none;color:var(--mut);padding:8px 2px;font-size:.68rem;border-radius:0;position:relative}#nav button span{display:block;font-size:1.25rem}#nav button.on{color:var(--ac);font-weight:600}
+#nav button{flex:1;background:none;color:var(--mut);padding:8px 0;font-size:.6rem;border-radius:0;position:relative}#nav button span{display:block;font-size:1.25rem}#nav button.on{color:var(--ac);font-weight:600}
 #nav em{position:absolute;top:2px;right:18%;background:var(--ko);color:#fff;border-radius:99px;font-style:normal;font-size:.65rem;padding:0 5px}
 #pz{display:none}
 .pbtn{background:var(--card);color:var(--ac);border:1px solid var(--ln);margin:4px 0 10px}
+.logo{border-radius:8px;background:var(--ac);color:#fff;font-size:.9rem;font-weight:700;letter-spacing:.04em}
+.hero{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card,.kpi,button,button.nav,input{border-radius:8px}.kpi b,.hero b{font-variant-numeric:tabular-nums}
+.bar i,.col i{background:var(--ac)}.col i{border-radius:3px 3px 0 0}.badge{border-radius:4px}button{font-weight:500}#nav button{border-radius:0}#nav button span{display:flex;justify-content:center;margin-bottom:2px}
 @media print{
  @page{margin:14mm}
  html,body{background:#fff!important;color:#000!important;padding:0!important;margin:0!important}
@@ -60,15 +64,15 @@ button.nav{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left
 </head>
 <body>
 <main id="app">
-<div class="brand"><div class="logo">🎮</div><div><h1>Gestion des salles</h1><span class="badge" id="role"></span></div><button class="ghost" id="out" hidden style="margin-left:auto">Déconnexion</button></div>
+<div class="brand"><div class="logo">CD</div><div><h1>Casionline drc</h1><span class="badge" id="role"></span></div><button class="ghost" id="out" hidden style="margin-left:auto">Déconnexion</button></div>
 <p id="msg"></p><div id="S"></div><div id="C"></div>
 </main>
 <div class="comp" id="comp" hidden></div>
 <nav id="nav"></nav>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import{getFirestore,doc,collection,setDoc,updateDoc,getDoc,onSnapshot,deleteDoc}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import{getFirestore,doc,collection,setDoc,updateDoc,getDoc,onSnapshot,deleteDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCp8oAk6jW_oWFlwI5WaRKL84GyeJy8pj4",authDomain:"jmab-54f77.firebaseapp.com",projectId:"jmab-54f77",storageBucket:"jmab-54f77.firebasestorage.app",messagingSenderId:"573269429172",appId:"1:573269429172:web:e65d5c001997444a44c0e1"};
 const $=s=>document.querySelector(s);
 const el=(t,a,...k)=>{const e=document.createElement(t);for(const x in a||{}){const v=a[x];if(x==="class")e.className=v;else if(x.slice(0,2)==="on")e.addEventListener(x.slice(2),v);else e.setAttribute(x,v)}k.flat().forEach(c=>e.append(c));return e};
@@ -97,15 +101,16 @@ const chart=l=>{const m=dayMap(l),ks=[...Array(7)].map((_,i)=>key(Date.now()-(6-
 const hero=l=>{const t=agg(l);return el("div",{class:"hero"},el("small",{},"Total"),el("b",{},mon(t.solde)),el("span",{},"Recettes "+mon(t.rec)+" · Dépenses "+mon(t.dep)))};
 const kpis=l=>{const t=agg(l);return el("div",{class:"kpis"},[["Matchs",t.matchs],["Recette / match",t.matchs?Math.round(t.rec/t.matchs):0],["Recettes",t.rec],["Dépenses",t.dep]].map(([a,v])=>el("div",{class:"kpi"},el("small",{},a),el("b",{},a==="Matchs"?fmt(v):mon(v)))))};
 
-async function main(uid,owner){
+const icone=d=>{const x=el("span",{"aria-hidden":"true"});x.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';return x};
+async function main(uid,owner,ent){
 const C=$("#C"),S=$("#S"),comp=$("#comp");
 $("#role").textContent=owner?"Siège général":"Gérant";
 const say=(t,g)=>{const m=$("#msg");m.className=g?"good":"";m.textContent=t||""};
 const timer=setTimeout(()=>say("Connexion lente ou absente : les chiffres affichés peuvent être anciens."),10000);
 const loaded=s=>{if(!(s.metadata&&s.metadata.fromCache)){clearTimeout(timer);say("");return true}return false};
 const bad=()=>say("Erreur de lecture des données.");
-let profs={},villes={},dec={},salles={},threads={},mine={nom:"",ville:"",gerant:"",tel:"",ventes:[],demandes:[]},ok=owner,sub={},dirty=false,sExists=false;
-const PG=owner?[["accueil","🏠","Accueil"],["recettes","💰","Recettes"],["journal","📅","Journal"],["depenses","🧾","Dépenses"],["messages","💬","Messages"],["contacts","👥","Contacts"]]:[["accueil","🏠","Accueil"],["journal","📅","Journal"],["depenses","🧾","Dépenses"],["messages","💬","Messages"]];
+let profs={},villes={},dec={},salles={},threads={},mine={nom:"",ville:"",gerant:"",tel:"",ventes:[],demandes:[]},ok=owner,sub={},dirty=false,sExists=false,paies={},dpaie={},V={},D={};
+const PG=owner?[["accueil",'<path d="M3 11l9-7 9 7v9H3z"/>',"Accueil"],["recettes",'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>',"Recettes"],["journal",'<path d="M4 6h16v15H4zM4 10h16M8 3v5m8-5v5"/>',"Journal"],["depenses",'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',"Dépenses"],["paie",'<path d="M2 6h20v12H2z"/><circle cx="12" cy="12" r="3"/>',"Paye"],["messages",'<path d="M4 4h16v12H9l-5 4z"/>',"Messages"],["contacts",'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-8 13-8 13 0M16 5a3.5 3.5 0 010 7m2 2c3 1 3.500 3 3.500 6"/>',"Contacts"]]:[["accueil",'<path d="M3 11l9-7 9 7v9H3z"/>',"Accueil"],["journal",'<path d="M4 6h16v15H4zM4 10h16M8 3v5m8-5v5"/>',"Journal"],["depenses",'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',"Dépenses"],["paie",'<path d="M2 6h20v12H2z"/><circle cx="12" cy="12" r="3"/>',"Paye"],["messages",'<path d="M4 4h16v12H9l-5 4z"/>',"Messages"]];
 const valid=p=>PG.some(x=>x[0]===p)?p:"accueil";
 let page=valid(location.hash.slice(1));
 const data=()=>owner?salles:{[uid]:mine};
@@ -114,25 +119,26 @@ const reqs=()=>{const r=[];Object.entries(data()).forEach(([u,s])=>(s.demandes||
 const pend=()=>reqs().filter(x=>!x.d.envoyee&&!dec[x.d.id]).length;
 const delSalle=async u=>{
   const s=salles[u]||{},ids=(threads[u]||[]).map(m=>m.id).filter(Boolean);
-  const tasks=[db.doc("salles/"+u).delete(),...ids.map(i=>db.doc("msgs/"+u+"/m/"+i).delete()),...(s.demandes||[]).map(d=>db.doc("decisions/"+d.id).delete())];
-  try{await Promise.all(tasks);if(profs[u])await db.doc("profils/"+u).set({...profs[u],statut:"refuse"});delete threads[u];say("Salle supprimée.",1);open({ville:sub.ville})}catch(e){say("Suppression impossible. Vérifie les règles Firestore.")}
+  const tasks=[...ids.map(i=>db.doc("msgs/"+u+"/m/"+i).delete()),...(s.ventes||[]).map(v=>db.doc("salles/"+u+"/ventes/"+v.id).delete()),...(s.demandes||[]).map(d=>db.doc("salles/"+u+"/demandes/"+d.id).delete())];
+  try{await Promise.all(tasks);await db.doc("salles/"+u).delete();await db.doc("membres/"+u).delete();await db.doc("demandes_paie/"+u).delete();delete threads[u];say("Salle supprimée.",1);open({ville:sub.ville})}catch(e){say("Suppression impossible. Vérifie les règles Firestore.")}
 };
-const decide=(id,st)=>db.doc("decisions/"+id).set({statut:st}).catch(()=>say("Action impossible."));
-const save=()=>(sExists?db.doc("salles/"+uid).update({nom:mine.nom,ville:mine.ville,gerant:mine.gerant,tel:mine.tel,ventes:mine.ventes,demandes:mine.demandes}):db.doc("salles/"+uid).set(mine)).then(()=>{sExists=true}).then(()=>say(""),()=>say("Envoi impossible, réessaie."));
+const decide=(u,d,st)=>db.doc("salles/"+u+"/demandes/"+d.id).update(st==="accordee"&&d.montant>0?{statut:st,envoyee:true,te:ts()}:{statut:st}).catch(()=>say("Action impossible."));
+const approuver=async(id,p)=>{try{if(!salles[id])await db.doc("salles/"+id).set({nom:p.salle,ville:p.ville,gerant:p.nom,tel:p.tel});await db.doc("membres/"+id).set({...p,statut:"actif"})}catch(e){say("Approbation impossible.")}};
+const save=()=>{const p={nom:mine.nom,ville:mine.ville,gerant:mine.gerant,tel:mine.tel};return(sExists?db.doc("salles/"+uid).update(p):db.doc("salles/"+uid).set(p)).then(()=>{sExists=true;say("")},()=>{say("Envoi impossible, réessaie.");throw 0})};
 const guard=()=>{if(!ok){say("Les données ne sont pas encore chargées.");return false}if(!mine.nom||!mine.ville){say("Enregistre d’abord ta ville et le nom de ta salle (page Accueil).");return false}return true};
 const go=(p,s)=>{sub=s||{};if(location.hash==="#"+p)draw();else location.hash=p;scrollTo(0,0)};
 const open=s=>{sub=s;draw();scrollTo(0,0)};
 const back=(s,l)=>el("button",{class:"ghost",onclick:()=>open(s)},"← "+l);
 const card=(a,b,f)=>el("button",{class:"nav",onclick:f},el("b",{},a),el("span",{class:"mut"},b));
 
-const reqCard=(x)=>{const d=x.d,st=dec[d.id],c=el("div",{class:"card"},el("div",{class:"dh"},el("b",{},d.motif),d.envoyee?el("b",{},mon(d.montant)):""),el("div",{class:"mut"},(owner?x.n+" · ":"")+when(d.t)));
+const reqCard=(x)=>{const d=x.d,st=dec[d.id],c=el("div",{class:"card"},el("div",{class:"dh"},el("b",{},d.motif),d.montant?el("b",{},mon(d.montant)):""),el("div",{class:"mut"},(owner?x.n+" · ":"")+when(d.t)));
   const tag=(t,k)=>c.append(el("span",{class:"tag "+k},t));
-  if(d.envoyee)tag("Dépense envoyée","ok");
-  else if(owner){if(!st)c.append(el("div",{class:"row"},el("button",{class:"yes",onclick:()=>decide(d.id,"accordee")},"Accorder"),el("button",{class:"no",onclick:()=>decide(d.id,"refusee")},"Refuser")));else tag(st==="refusee"?"Refusée":"Accordée — en attente du montant",st==="refusee"?"ko":"ok")}
+  if(d.envoyee)tag("Dépense accordée","ok");
+  else if(owner){if(!st)c.append(el("div",{class:"row"},el("button",{class:"yes",onclick:()=>decide(x.u,d,"accordee")},"Accorder"),el("button",{class:"no",onclick:()=>decide(x.u,d,"refusee")},"Refuser")));else tag(st==="refusee"?"Refusée":"Accordée — en attente du montant",st==="refusee"?"ko":"ok")}
   else if(st==="accordee"){const i=el("input",{type:"number",inputmode:"decimal",min:"0",step:"any",placeholder:"Montant de la dépense (FC)"});
-    tag("Accordée par le siège","ok");c.append(el("div",{class:"row"},i,el("button",{onclick:()=>{const a=+i.value;if(!(a>0))return say("Écris un montant valide.");if(!ok)return;const y=mine.demandes.find(z=>z.id===d.id);y.montant=a;y.envoyee=true;y.te=Date.now();save();draw()}},"Envoyer")))}
+    tag("Accordée par le siège","ok");c.append(el("div",{class:"row"},i,el("button",{onclick:()=>{const a=+i.value;if(!(a>0))return say("Écris un montant valide.");if(!ok)return;db.doc("salles/"+uid+"/demandes/"+d.id).update({montant:a,envoyee:true,te:ts()}).catch(()=>say("Envoi refusé."))}},"Envoyer")))}
   else tag(st==="refusee"?"Refusée par le siège":"En attente du siège",st==="refusee"?"ko":"");
-  c.append(el("div",{},el("button",{class:"ghost",onclick:()=>printReq(x)},"🖨️ Imprimer / PDF")));
+  c.append(el("div",{},el("button",{class:"ghost",onclick:()=>printReq(x)},"Imprimer / PDF")));
   return c};
 const groups=()=>{const gs={};Object.values(villes).forEach(v=>{const k=ck(v.nom);if(k&&!gs[k])gs[k]={nom:v.nom,l:[]}});
   Object.entries(salles).forEach(([u,s])=>{const k=ck(s.ville),g=gs[k]||(gs[k]={nom:k?s.ville:"Sans ville",l:[]});g.l.push({u,s})});
@@ -149,7 +155,7 @@ const kv=rows=>el("table",{class:"kv"},el("tbody",{},rows.map(([a,b])=>el("tr",{
 const sig=(a,b)=>el("div",{class:"sig"},el("div",{},a),el("div",{},b));
 const printDoc=(title,file,...k)=>{
   let z=$("#pz");if(!z){z=el("div",{id:"pz"});document.body.append(z)}
-  z.replaceChildren(el("h1",{},"Gestion des salles — "+title),
+  z.replaceChildren(el("h1",{},"Casionline drc — "+title),
     el("p",{class:"pm"},"Édité le "+when(Date.now())+" · "+(owner?"Siège général":"Gérant"+(mine.gerant?" : "+mine.gerant:""))),...k);
   const old=document.title;document.title=file+"-"+key(Date.now());
   addEventListener("afterprint",()=>{document.title=old},{once:true});
@@ -157,7 +163,7 @@ const printDoc=(title,file,...k)=>{
 const printReq=x=>{const d=x.d,st=dec[d.id],sl=(owner?salles[x.u||sub.salle]:mine)||{};
   const statut=d.envoyee?"Dépense envoyée":st==="refusee"?"Refusée par le siège":st==="accordee"?"Accordée par le siège — en attente du montant":"En attente du siège";
   printDoc("Bon de dépense","bon-depense",kv([["Salle",nm(sl)],["Ville",sl.ville||"—"],["Gérant",sl.gerant||"—"],["Téléphone",sl.tel||"—"],
-    ["Date de la demande",when(d.t)],["Motif",d.motif],["Statut",statut],["Montant",d.envoyee?mon(d.montant):"—"],["Date d’envoi",d.envoyee&&d.te?when(d.te):"—"]]),
+    ["Date de la demande",when(d.t)],["Motif",d.motif],["Statut",statut],["Montant",d.montant?mon(d.montant):"—"],["Date d’envoi",d.envoyee&&d.te?when(d.te):"—"]]),
     sig("Signature du gérant","Signature du siège général"))};
 const printReport=(title,l,o={})=>{o={salles:1,jour:1,dep:1,...o};const t=agg(l),out=[];
   out.push(kv([["Recettes",mon(t.rec)],["Matchs joués",fmt(t.matchs)],["Dépenses",mon(t.dep)],["Solde",mon(t.solde)]]));
@@ -170,18 +176,51 @@ const printReport=(title,l,o={})=>{o={salles:1,jour:1,dep:1,...o};const t=agg(l)
     out.push(r.length?tbl(["Date","Salle","Motif","Montant"],r.map(x=>x.slice(0,4)),[3],["Total","","",mon(t.dep)]):el("p",{},"Aucune dépense."))}
   out.push(sig(owner?"Le siège général":"Le gérant","Date et signature"));
   printDoc(title,"rapport",...out)};
-const pbtn=(label,f)=>el("button",{class:"pbtn",onclick:f},"🖨️ "+label);
+const pbtn=(label,f)=>el("button",{class:"pbtn",onclick:f},""+label);
 
+const due=(u,s)=>{const last=Math.max(0,...(paies[u]||[]).map(p=>p.t));return sum((s.ventes||[]).filter(v=>v.t>last),v=>v.montant)};
+const payer=(u,s)=>{const base=due(u,s),pct=+s.pct||0,montant=Math.round(base*pct/100);if(!(montant>0))return say("Rien à payer pour cette salle.");sub={};
+  db.doc("paies/"+u+"/h/"+rid()).set({t:Date.now(),base,pct,montant,salle:nm(s),gerant:s.gerant||""}).then(()=>db.doc("demandes_paie/"+u).delete()).then(()=>say("Paye enregistrée : "+mon(montant),1),()=>say("Paye impossible."))};
+const histo=l=>l.length?l.slice().sort((a,b)=>b.t-a.t).map(p=>el("div",{class:"card"},el("div",{class:"dh"},el("b",{},p.salle+(p.gerant?" · "+p.gerant:"")),el("b",{},mon(p.montant))),el("div",{class:"mut"},when(p.t)+" · "+p.pct+" % de "+mon(p.base)))):[el("p",{class:"mut"},"Aucune paye.")];
+const JOUR=864e5;let pdfFait=false,encours=false;
+const archive=()=>{const out=[];Object.entries(data()).forEach(([u,x])=>{out.push(el("h3",{},nm(x)+" — "+(x.ville||"")));
+  const t=(titre,h,l)=>{if(l.length)out.push(el("p",{},titre),tbl(h,l,[]))};
+  t("Recettes",["Date","Matchs","Montant"],(x.ventes||[]).map(v=>[when(v.t),v.matchs,mon(v.montant)]));
+  t("Dépenses",["Date","Motif","Montant","Statut"],(x.demandes||[]).map(d=>[when(d.t),d.motif,d.envoyee?mon(d.montant):"—",d.envoyee?"Envoyée":dec[d.id]==="refusee"?"Refusée":"En attente"]));
+  t("Payes",["Date","Recettes","%","Payé"],(paies[u]||[]).map(y=>[when(y.t),mon(y.base),y.pct,mon(y.montant)]));
+  t("Messages",["Date","De","Message"],(threads[u]||[]).map(m=>[when(m.t),m.de==="s"?"Siège":"Gérant",m.txt]))});
+  printDoc("Archive annuelle — "+ent.nom,"archive",...out);pdfFait=true;draw()};
+const reinit=async fin=>{if(encours||!ok)return;encours=true;say("Effacement en cours, ne ferme pas la page.");
+  try{for(const[u,x]of Object.entries(salles)){const last=Math.max(0,...(paies[u]||[]).map(y=>y.t));
+      const ventes=(x.ventes||[]).filter(v=>v.t>fin||v.t>last),garde=d=>d.t>fin||d.te>fin||(!d.envoyee&&dec[d.id]!=="refusee"),vieux=(x.demandes||[]).filter(d=>!garde(d));
+      await Promise.all([...(x.ventes||[]).filter(v=>!ventes.includes(v)).map(v=>db.doc("salles/"+u+"/ventes/"+v.id).delete()),...vieux.map(d=>db.doc("salles/"+u+"/demandes/"+d.id).delete()),...(threads[u]||[]).filter(m=>m.t<=fin).map(m=>db.doc("msgs/"+u+"/m/"+m.id).delete()),...(paies[u]||[]).filter(y=>y.t<=fin).map(y=>db.doc("paies/"+u+"/h/"+y.id).delete())])}
+    await updateDoc(doc(fs,"entreprises/"+uid),{debut:fin});ent.debut=fin;pdfFait=false;sub={};say("Historique de l’année effacé.",1)}
+  catch(e){say("Effacement interrompu. Vérifie internet et recommence.")}
+  encours=false;draw()};
+const cloture=()=>{if(!ent.debut)return[];const fin=ent.debut+365*JOUR,limite=fin+15*JOUR,now=Date.now();if(now<fin)return[];
+  const c=el("div",{class:"card"},el("b",{},"Fin d’année : sauvegardez l’historique"),el("p",{class:"mut"},"L’historique jusqu’au "+new Date(fin).toLocaleDateString("fr-FR")+" pourra être effacé à partir du "+new Date(limite).toLocaleDateString("fr-FR")+". Enregistrez le PDF et vérifiez qu’il s’ouvre."));
+  if(!owner)c.append(pbtn("Enregistrer mon PDF",archive));
+  else{c.append(pbtn("Enregistrer le PDF complet",archive));
+    if(now>=limite&&pdfFait)c.append(el("div",{class:"row"},sub.raz?el("button",{class:"no",onclick:()=>reinit(fin)},"Oui, effacer définitivement"):el("button",{class:"no",onclick:()=>open({raz:1})},"J’ai le PDF, effacer l’année")))}
+  return[c]};
 const P={
+paie(){const all=Object.values(paies).flat(),print=pbtn("Imprimer l’historique",()=>printDoc("Historique des payes","payes",all.length?tbl(["Date","Salle","Recettes","%","Payé"],all.slice().sort((a,b)=>b.t-a.t).map(p=>[when(p.t),p.salle,mon(p.base),p.pct,mon(p.montant)]),[2,3,4]):el("p",{},"Aucune paye.")));
+  if(!owner){const base=due(uid,mine),pct=+mine.pct||0,att=dpaie[uid];
+    return[el("div",{class:"hero"},el("small",{},"Ma paye à recevoir"),el("b",{},mon(Math.round(base*pct/100))),el("span",{},pct?pct+" % de "+mon(base)+" de recettes":"Le siège n’a pas encore fixé ton pourcentage.")),
+      att?el("p",{class:"mut"},"Demande envoyée le "+when(att.t)+", en attente du siège."):el("button",{onclick:()=>{if(!guard())return;if(!(base*pct>0))return say("Rien à demander pour le moment.");db.doc("demandes_paie/"+uid).set({t:ts()}).then(()=>say("Demande de paye envoyée.",1),()=>say("Envoi impossible."))}},"Demander ma paye"),h("Historique"),print,...histo(all)]}
+  return[h("Payer les gérants"),...Object.entries(salles).map(([u,s])=>{const base=due(u,s),pct=+s.pct||0,i=f("Pourcentage (%)",{type:"number",min:"0",max:"100",step:"any"});
+    return el("div",{class:"card"},el("div",{class:"dh"},el("b",{},nm(s)+(s.gerant?" · "+s.gerant:"")),el("b",{},mon(Math.round(base*pct/100)))),el("div",{class:"mut"},pct+" % de "+mon(base)+" de recettes non payées"),dpaie[u]?el("span",{class:"tag ok"},"Paye demandée le "+when(dpaie[u].t)):"",
+      el("div",{class:"row"},i,el("button",{onclick:()=>{const v=+i.value;if(i.value===""||!(v>=0&&v<=100))return say("Écris un pourcentage de 0 à 100.");db.doc("salles/"+u).update({pct:v}).then(()=>say("Pourcentage enregistré.",1),()=>say("Enregistrement impossible."))}},"Fixer le %")),
+      el("div",{class:"row"},sub.pay===u?el("button",{class:"yes",onclick:()=>payer(u,s)},"Confirmer le paiement"):el("button",{onclick:()=>open({pay:u})},"Effectuer la paye")))}),h("Historique"),print,...histo(all)]},
 accueil(){const l=L();
   if(owner&&sub.salle!==undefined){const s=salles[sub.salle];if(!s){sub={};return P.accueil()}
     const prixInput=f("Prix d’un match (FC)",{type:"number",inputmode:"decimal",min:"1",step:"any"});
-    const priceCard=el("div",{class:"card"},el("b",{},"Prix de cette salle"),el("p",{class:"mut"},s.prixMatch>0?"Prix actuel : "+mon(s.prixMatch)+" par match.":"Aucun prix n’est encore défini pour cette salle."),el("div",{class:"row"},prixInput,el("button",{onclick:()=>{const v=+prixInput.value;if(!(v>0))return say("Écris un prix valide.");db.doc("salles/"+sub.salle).set({...s,prixMatch:v}).then(()=>{prixInput.value="";say("Prix de "+nm(s)+" enregistré : "+mon(v),1)},()=>say("Enregistrement impossible."))}},"Enregistrer le prix")));
+    const priceCard=el("div",{class:"card"},el("b",{},"Prix de cette salle"),el("p",{class:"mut"},s.prixMatch>0?"Prix actuel : "+mon(s.prixMatch)+" par match.":"Aucun prix n’est encore défini pour cette salle."),el("div",{class:"row"},prixInput,el("button",{onclick:()=>{const v=+prixInput.value;if(!(v>0))return say("Écris un prix valide.");db.doc("salles/"+sub.salle).update({prixMatch:v}).then(()=>{prixInput.value="";say("Prix de "+nm(s)+" enregistré : "+mon(v),1)},()=>say("Enregistrement impossible."))}},"Enregistrer le prix")));
     const delCard=sub.confirm?el("div",{class:"card"},el("b",{},"Supprimer cette salle ?"),el("p",{class:"mut"},"Ses recettes, ses dépenses et ses messages seront effacés définitivement, et le gérant perdra l’accès."),el("div",{class:"row"},el("button",{class:"no",onclick:()=>delSalle(sub.salle)},"Oui, supprimer"),el("button",{class:"ghost",onclick:()=>open({ville:sub.ville,salle:sub.salle})},"Annuler"))):el("button",{class:"no",onclick:()=>open({ville:sub.ville,salle:sub.salle,confirm:1})},"Supprimer cette salle");
-    return[back({ville:sub.ville},"Retour"),h(nm(s)),pbtn("Imprimer / PDF",()=>printReport("Rapport de "+nm(s),[s])),hero([s]),kpis([s]),priceCard,h("Journal par jour"),...dayCards([s]),h("Demandes de dépense"),...(s.demandes||[]).slice().sort((a,b)=>b.t-a.t).slice(0,20).map(d=>reqCard({d,n:nm(s)})),h("Gestion de la salle"),delCard]}
+    return[back({ville:sub.ville},"Retour"),h(nm(s)),pbtn("Imprimer / PDF",()=>printReport("Rapport de "+nm(s),[s])),hero([s]),kpis([s]),priceCard,h("Journal par jour"),...dayCards([s]),h("Demandes de dépense"),...(s.demandes||[]).slice().sort((a,b)=>b.t-a.t).slice(0,20).map(d=>reqCard({d,u:sub.salle,n:nm(s)})),h("Gestion de la salle"),delCard]}
   if(owner&&sub.ville!==undefined){const g=groups().find(x=>x[0]===sub.ville);const ls=g?g[1].l:[];
     return[back({},"Villes"),h(g?g[1].nom:"Ville"),pbtn("Imprimer / PDF",()=>printReport("Rapport de "+(g?g[1].nom:"la ville"),ls.map(x=>x.s))),hero(ls.map(x=>x.s)),kpis(ls.map(x=>x.s)),h("Salles"),...(ls.length?ls.map(({u,s})=>card(nm(s),"Total "+mon(tot(s).solde),()=>open({ville:sub.ville,salle:u}))):[el("p",{class:"mut"},"Aucune salle pour l’instant. Elles apparaissent ici quand un gérant invité indique cette ville.")])]}
-  const out=[hero(l),kpis(l),h("Recettes des 7 derniers jours"),chart(l)];
+  const out=[...cloture(),...(owner&&!sub.ville?[el("div",{class:"card"},el("b",{},ent.nom),el("p",{class:"mut"},"Code à donner aux gérants :"),el("b",{},ent.code),el("div",{},el("button",{class:"ghost",onclick:async()=>{const c=nouveauCode();try{await setDoc(doc(fs,"codes/"+c),{eid:uid});await updateDoc(doc(fs,"entreprises/"+uid),{code:c});await deleteDoc(doc(fs,"codes/"+ent.code)).catch(()=>{});ent.code=c;say("Nouveau code : "+c,1);draw()}catch(e){say("Changement impossible.")}}},"Changer le code")))]:[]),hero(l),kpis(l),h("Recettes des 7 derniers jours"),chart(l)];
   if(owner){const top=Object.values(salles).sort((a,b)=>tot(b).rec-tot(a).rec).slice(0,5);
     if(top.length)out.push(h("Classement des salles"),el("div",{class:"card"},top.map((s,i)=>el("div",{class:"dh"},el("span",{},(i+1)+". "+nm(s)),el("b",{},mon(tot(s).rec))))));
     out.push(h("Villes"),...(groups().length?groups().map(([k,g])=>card(g.nom,g.l.length+" salle"+(g.l.length>1?"s":"")+" · Total "+mon(agg(g.l.map(x=>x.s)).solde),()=>open({ville:k}))):[el("p",{class:"mut"},"Aucune ville. Ajoute-en une ci-dessous.")]))}
@@ -198,19 +237,25 @@ messages(){
   if(!owner)return[h("Conversation avec le siège général"),...(threads[uid]&&threads[uid].length?thread(uid):[el("p",{class:"mut"},"Écris ton premier message ci-dessous.")])];
   if(sub.conv){const s=salles[sub.conv];return[back({},"Conversations"),h(s?nm(s)+(s.gerant?" · "+s.gerant:""):"Conversation"),...thread(sub.conv)]}
   const es=Object.entries(salles);
-  return[h("Conversations avec les gérants"),...(es.length?es.map(([u,s])=>{const t=threads[u]||[],m=t[t.length-1];return card(nm(s)+(s.gerant?" · "+s.gerant:""),m?(m.de==="s"?"Toi : ":"")+m.txt.slice(0,60):"Aucun message",()=>open({conv:u}))}):[el("p",{class:"mut"},"Aucun gérant pour l’instant.")])]},
+  return[h("Conversations avec les gérants"),...(es.length?es.map(([u,s])=>{const t=threads[u]||[],m=t[t.length-1];return card(nm(s)+(s.gerant?" · "+s.gerant:"")+(nonLus(u)?" — "+nonLus(u)+" non lu(s)":""),m?(m.de==="s"?"Toi : ":"")+m.txt.slice(0,60):"Aucun message",()=>open({conv:u}))}):[el("p",{class:"mut"},"Aucun gérant pour l’instant.")])]},
 contacts(){
-  const out=[el("div",{class:"card"},el("b",{},"Inviter un gérant"),el("p",{class:"mut"},"Envoie le lien du site au gérant. Il crée son compte avec son e-mail, puis tu l’approuves ici. Il indique ensuite sa ville et sa salle : il apparaît dans la liste automatiquement."))];
-  Object.entries(profs).filter(([,p])=>p.statut==="attente").forEach(([id,p])=>out.push(el("div",{class:"card"},el("b",{},"Demande d’accès"),el("div",{class:"mut"},p.email),el("div",{class:"row"},el("button",{class:"yes",onclick:()=>db.doc("profils/"+id).set({...p,statut:"actif"})},"Approuver"),el("button",{class:"no",onclick:()=>db.doc("profils/"+id).set({...p,statut:"refuse"})},"Refuser")))));
+  const out=[el("div",{class:"card"},el("b",{},"Inviter un gérant"),el("p",{class:"mut"},"Envoie au gérant le lien du site et le code : "+ent.code+". Il remplit le formulaire, puis tu l’approuves ici."))];
+  Object.entries(profs).filter(([,p])=>p.statut==="attente").forEach(([id,p])=>out.push(el("div",{class:"card"},el("b",{},"Demande d’accès"),el("div",{class:"mut"},p.nom+" · "+p.email+(p.verifie?" (e-mail vérifié)":" (e-mail NON vérifié)")),el("div",{class:"mut"},p.salle+" ("+p.ville+") · "+p.tel),el("div",{class:"row"},el("button",{class:"yes",onclick:()=>approuver(id,p)},"Approuver"),el("button",{class:"no",onclick:()=>db.doc("membres/"+id).set({...p,statut:"refuse"})},"Refuser")))));
   const gl=groups().filter(g=>g[1].l.length);if(!gl.length)out.push(el("p",{class:"mut"},"Aucun contact pour l’instant."));
   gl.forEach(([k,g])=>{out.push(h(g.nom));g.l.forEach(({s})=>{const tel=String(s.tel||"").replace(/[^\d+]/g,"");out.push(el("div",{class:"card"},el("b",{},s.gerant||"Gérant sans nom"),el("div",{class:"mut"},nm(s)+" · "+g.nom),tel?el("a",{href:"tel:"+tel,style:"color:var(--ac)"},s.tel):el("span",{class:"mut"},"Téléphone non renseigné")))})});
   return out}
 };
 
+const luk=u=>"lu_"+uid+"_"+u,memo={};
+const luA=u=>{try{return Math.max(memo[u]||0,+localStorage.getItem(luk(u))||0)}catch(e){return memo[u]||0}};
+const nonLus=u=>(threads[u]||[]).filter(m=>m.de===(owner?"g":"s")&&m.t>luA(u)).length;
+const marquer=()=>{const u=owner?sub.conv:uid;if(page!=="messages"||!u||document.visibilityState!=="visible")return;const t=Math.max(0,...(threads[u]||[]).map(m=>m.t));if(t>luA(u)){memo[u]=t;try{localStorage.setItem(luk(u),t)}catch(e){}}};
+const totalNonLus=()=>(owner?Object.keys(salles):[uid]).reduce((n,u)=>n+nonLus(u),0);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")draw()});
 const draw=()=>{
   const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&C.contains(ae)){dirty=true;return}
-  dirty=false;
-  $("#nav").replaceChildren(...PG.map(([p,i,t])=>{const b=el("button",{class:p===page?"on":"",onclick:()=>go(p)},el("span",{},i),t);const nb=p==="depenses"?pend():p==="contacts"&&owner?Object.values(profs).filter(x=>x.statut==="attente").length:0;if(nb)b.append(el("em",{},nb));return b}));
+  dirty=false;marquer();
+  $("#nav").replaceChildren(...PG.map(([p,i,t])=>{const b=el("button",{class:p===page?"on":"",onclick:()=>go(p)},icone(i),t);const nb=p==="messages"?totalNonLus():p==="depenses"?pend():p==="paie"&&owner?Object.keys(dpaie).length:p==="contacts"&&owner?Object.values(profs).filter(x=>x.statut==="attente").length:0;if(nb)b.append(el("em",{},nb));return b}));
   [...S.children].forEach(e=>e.hidden=e.dataset.p!==page||(owner&&Object.keys(sub).length>0));
   comp.hidden=!(page==="messages"&&(!owner||sub.conv));
   C.replaceChildren(...P[page]());
@@ -221,7 +266,7 @@ addEventListener("hashchange",()=>{page=valid(location.hash.slice(1));sub={};dra
 /* formulaires fixes */
 const f=(ph,a)=>el("input",{placeholder:ph,...a});
 const mi=f("Écrire un message…",{maxlength:"500"});
-const send=()=>{const t=mi.value.trim(),u=owner?sub.conv:uid;if(!t||!u)return;db.doc("msgs/"+u+"/m/"+rid()).set({de:owner?"s":"g",txt:t,t:Date.now()}).catch(()=>say("Message non envoyé."));mi.value=""};
+const send=()=>{const t=mi.value.trim(),u=owner?sub.conv:uid;if(!t||!u)return;db.doc("msgs/"+u+"/m/"+rid()).set({de:owner?"s":"g",txt:t,t:ts()}).catch(()=>say("Message non envoyé."));mi.value=""};
 mi.addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 comp.append(mi,el("button",{onclick:send},"Envoyer"));
 if(owner){
@@ -230,30 +275,45 @@ if(owner){
   av.dataset.p="accueil";S.append(av);
 }else{
   const gn=f("Ton nom",{maxlength:"60"}),tl=f("Téléphone",{type:"tel",maxlength:"25"}),vil=f("Ta ville",{maxlength:"60",list:"vl"}),dl=el("datalist",{id:"vl"}),nom=f("Nom de la salle",{maxlength:"60"});
-  const mt=f("Nombre de matchs",{type:"number",inputmode:"numeric",min:"1",step:"1"}),mc=el("div",{class:"mut"}),mf=f("Motif de la dépense",{maxlength:"120"});
+  const mt=f("Nombre de matchs",{type:"number",inputmode:"numeric",min:"1",step:"1"}),mc=el("div",{class:"mut"}),mf=f("Motif de la dépense",{maxlength:"120"}),md=f("Montant (FC)",{type:"number",inputmode:"decimal",min:"1",step:"any"});
   const A=el("div",{},el("div",{class:"card"},el("b",{},"Mon profil"),el("div",{class:"row"},gn,tl),el("div",{class:"row"},vil,nom),dl,el("div",{class:"row"},el("button",{onclick:()=>{if(!ok)return say("Les données ne sont pas encore chargées.");const n=nom.value.trim(),v=vil.value.trim();if(!n||!v)return say("Écris ta ville et le nom de ta salle.");Object.assign(mine,{nom:n,ville:v,gerant:gn.value.trim(),tel:tl.value.trim()});save().then(()=>say("Profil enregistré.",1))}},"Enregistrer"))),
-    el("div",{class:"card"},el("b",{},"Envoyer une recette"),el("div",{class:"row"},mt),mc,el("div",{class:"row"},el("button",{onclick:()=>{if(!guard())return;const m=Math.floor(+mt.value),prix=+mine.prixMatch||0;if(!(m>=1))return say("Écris un nombre de matchs valide.");if(!(prix>0))return say("Le siège n’a pas encore fixé le prix d’un match pour cette salle.");mine.ventes.push({id:rid(),t:Date.now(),matchs:m,montant:m*prix,prix});mt.value="";upd();save().then(()=>say("Recette envoyée.",1));draw()}},"Envoyer au siège"))));
+    el("div",{class:"card"},el("b",{},"Envoyer une recette"),el("div",{class:"row"},mt),mc,el("div",{class:"row"},el("button",{onclick:()=>{if(!guard())return;const m=Math.floor(+mt.value),prix=+mine.prixMatch||0;if(!(m>=1))return say("Écris un nombre de matchs valide.");if(!(prix>0))return say("Le siège n’a pas encore fixé le prix d’un match pour cette salle.");db.doc("salles/"+uid+"/ventes/"+rid()).set({t:ts(),matchs:m,montant:m*prix,prix}).then(()=>say("Recette envoyée.",1),()=>say("Recette refusée, recharge la page."));mt.value="";upd()}},"Envoyer au siège"))));
   A.dataset.p="accueil";
-  const B=el("div",{class:"card"},el("b",{},"Demander une dépense"),el("div",{class:"row"},mf),el("div",{class:"row"},el("button",{onclick:()=>{if(!guard())return;const t=mf.value.trim();if(!t)return say("Écris le motif de la dépense.");mine.demandes.push({id:rid(),t:Date.now(),motif:t,envoyee:false});mf.value="";save().then(()=>say("Demande envoyée.",1));draw()}},"Demander au siège")));
+  const B=el("div",{class:"card"},el("b",{},"Demander une dépense"),el("div",{class:"row"},mf,md),el("div",{class:"row"},el("button",{onclick:()=>{if(!guard())return;const t=mf.value.trim();if(!t)return say("Écris le motif de la dépense.");const a=+md.value;if(!(a>0&&a<Infinity))return say("Écris un montant valide.");db.doc("salles/"+uid+"/demandes/"+rid()).set({t:ts(),motif:t,montant:a,envoyee:false}).then(()=>say("Demande envoyée.",1),()=>say("Demande refusée."));mf.value="";md.value=""}},"Demander au siège")));
   B.dataset.p="depenses";S.append(A,B);
   const upd=()=>{const m=Math.floor(+mt.value),prix=+mine.prixMatch||0;mc.textContent=prix>0?(m>=1?"Montant à encaisser : "+mon(m*prix):"Prix de cette salle : "+mon(prix)+" par match."):"Le siège n’a pas encore fixé le prix d’un match pour cette salle."};
   mt.addEventListener("input",upd);upd();
   const fill=()=>{[[gn,"gerant"],[tl,"tel"],[vil,"ville"],[nom,"nom"]].forEach(([i,k])=>{if(document.activeElement!==i)i.value=mine[k]||""})};
   var fillDl=()=>dl.replaceChildren(...Object.values(villes).map(v=>el("option",{value:v.nom})));
-  db.doc("salles/"+uid).onSnapshot(s=>{if(loaded(s))ok=true;if(ok)sExists=!!s.exists;if(ok&&s.exists){mine=JSON.parse(JSON.stringify(s.data()));mine.ventes=mine.ventes||[];mine.demandes=mine.demandes||[];fill();upd()}draw()},bad);
+  db.doc("salles/"+uid).onSnapshot(s=>{if(loaded(s))ok=true;if(ok)sExists=!!s.exists;if(ok&&s.exists){mine=joindre(uid,s.data());fill();upd()}draw()},bad);
   db.collection("msgs/"+uid+"/m").onSnapshot(s=>{threads[uid]=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.t-b.t);draw()},bad);
 }
-db.collection("decisions").onSnapshot(s=>{dec={};s.docs.forEach(d=>dec[d.id]=d.data().statut);draw()},bad);
+const lp=u=>db.collection("paies/"+u+"/h").onSnapshot(q=>{paies[u]=q.docs.map(x=>({id:x.id,...x.data()}));draw()},bad);
+if(owner)db.collection("demandes_paie").onSnapshot(q=>{dpaie={};q.docs.forEach(d=>dpaie[d.id]=d.data());draw()},bad);
+else{lp(uid);db.doc("demandes_paie/"+uid).onSnapshot(q=>{dpaie=q.exists?{[uid]:q.data()}:{};draw()},bad)}
+if(owner&&!ent.debut){ent.debut=Date.now();updateDoc(doc(fs,"entreprises/"+uid),{debut:ent.debut}).catch(bad)}
+const joindre=(u,x)=>Object.assign(x,{ventes:V[u]||[],demandes:D[u]||[]});
+const ecoute=u=>["ventes","demandes"].forEach(n=>db.collection("salles/"+u+"/"+n).onSnapshot(q=>{const l=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.t-b.t);(n==="ventes"?V:D)[u]=l;if(n==="demandes")l.forEach(d=>{if(d.statut)dec[d.id]=d.statut});const x=owner?salles[u]:mine;if(x)joindre(u,x);draw()},bad));
+/* reprise des anciennes recettes et dépenses, une seule fois */
+const repris={};
+const migrer=async(u,x)=>{if(repris[u]||!(x.ventes||x.demandes))return;repris[u]=1;const{ventes=[],demandes=[],...p}=x;
+  try{for(const{id,...v}of ventes)await db.doc("salles/"+u+"/ventes/"+id).set(v);
+    for(const{id,...d}of demandes){const k=await getDoc(doc(fs,base+"decisions/"+id));await db.doc("salles/"+u+"/demandes/"+id).set(k.exists()?{...d,statut:k.data().statut}:d)}
+    await db.doc("salles/"+u).set(p)}catch(e){repris[u]=0;say("Reprise des anciennes données impossible.")}};
 db.collection("villes").onSnapshot(s=>{villes={};s.docs.forEach(d=>villes[d.id]=d.data());if(!owner)fillDl();draw()},bad);
-if(owner){db.collection("profils").onSnapshot(s=>{profs={};s.docs.forEach(d=>profs[d.id]=d.data());draw()},bad);const subs={};
-  db.collection("salles").onSnapshot(s=>{loaded(s);salles={};s.docs.forEach(d=>{salles[d.id]=d.data();const u=d.id;if(!subs[u])subs[u]=db.collection("msgs/"+u+"/m").onSnapshot(m=>{threads[u]=m.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.t-b.t);draw()},bad)});draw()},bad)}
+if(owner){db.collection("membres").onSnapshot(s=>{profs={};s.docs.forEach(d=>profs[d.id]=d.data());draw()},bad);const subs={};
+  db.collection("salles").onSnapshot(s=>{loaded(s);salles={};s.docs.forEach(d=>{const u=d.id,x=d.data();if(!(s.metadata&&s.metadata.fromCache))migrer(u,x);salles[u]=joindre(u,{...x});if(!subs[u]){lp(u);ecoute(u)}if(!subs[u])subs[u]=db.collection("msgs/"+u+"/m").onSnapshot(m=>{threads[u]=m.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.t-b.t);draw()},bad)});draw()},bad)}
+if(!owner)ecoute(uid);
 draw();
 }
 
 const app0=initializeApp(firebaseConfig),auth=getAuth(app0),fs=getFirestore(app0);
+let base="";
+const ts=()=>serverTimestamp();
+const lireDoc=d=>{const o=d.data({serverTimestamps:"estimate"});if(o)for(const k in o)if(o[k]&&o[k].toMillis)o[k]=o[k].toMillis();return o};
 const db={
-  doc:p=>({set:o=>setDoc(doc(fs,p),o),update:o=>updateDoc(doc(fs,p),o),delete:()=>deleteDoc(doc(fs,p)),onSnapshot:(cb,er)=>onSnapshot(doc(fs,p),s=>cb({exists:s.exists(),data:()=>s.data(),metadata:s.metadata}),er)}),
-  collection:p=>({onSnapshot:(cb,er)=>onSnapshot(collection(fs,p),s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:s.metadata}),er)})
+  doc:q=>{const p=base+q;return{set:o=>setDoc(doc(fs,p),o),update:o=>updateDoc(doc(fs,p),o),delete:()=>deleteDoc(doc(fs,p)),onSnapshot:(cb,er)=>onSnapshot(doc(fs,p),s=>cb({exists:s.exists(),data:()=>lireDoc(s),metadata:s.metadata}),er)}},
+  collection:p=>({onSnapshot:(cb,er)=>onSnapshot(collection(fs,base+p),s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>lireDoc(d)})),metadata:s.metadata}),er)})
 };
 const msg=t=>{$("#msg").className="";$("#msg").textContent=t||""};
 const gate=(...n)=>{$("#S").replaceChildren();$("#nav").replaceChildren();$("#comp").hidden=true;$("#role").textContent="";$("#C").replaceChildren(...n)};
@@ -261,25 +321,42 @@ const errfr=e=>({"auth/invalid-credential":"E-mail ou mot de passe incorrect.","
 const loginUI=()=>{
   const em=el("input",{type:"email",placeholder:"E-mail",autocomplete:"email"}),pw=el("input",{type:"password",placeholder:"Mot de passe (6 caractères minimum)",autocomplete:"current-password"});
   const run=async f=>{msg("");try{await f(auth,em.value.trim(),pw.value)}catch(e){msg(errfr(e))}};
-  gate(el("div",{class:"card"},el("b",{},"Connexion"),el("div",{class:"row"},em),el("div",{class:"row"},pw),
+  const google=async()=>{msg("");try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")msg(e.code==="auth/popup-blocked"?"Autorise les fenêtres pop-up puis réessaie.":errfr(e))}};
+  gate(el("div",{class:"card"},el("b",{},"Connexion"),el("div",{class:"row"},el("button",{onclick:google},"Se connecter avec Google")),el("p",{class:"mut"},"Ou avec un e-mail et un mot de passe :"),el("div",{class:"row"},em),el("div",{class:"row"},pw),
     el("div",{class:"row"},el("button",{onclick:()=>run(signInWithEmailAndPassword)},"Se connecter"),el("button",{class:"ghost",onclick:()=>run(createUserWithEmailAndPassword)},"Créer un compte")),
     el("button",{class:"ghost",onclick:async()=>{if(!em.value.trim())return msg("Écris d’abord ton e-mail.");try{await sendPasswordResetEmail(auth,em.value.trim());msg("E-mail de réinitialisation envoyé.")}catch(e){msg(errfr(e))}}},"Mot de passe oublié")))};
 $("#out").onclick=()=>signOut(auth).then(()=>location.reload());
+const nouveauCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");
+const carte=(...k)=>el("div",{class:"card"},...k);
+const champ=(ph,max=60)=>el("input",{placeholder:ph,maxlength:String(max)});
+const ligne=x=>el("div",{class:"row"},x);
+const accueil=(u,info)=>{
+  const ne=champ("Nom de l’entreprise"),code=champ("Code de l’entreprise",8),nom=champ("Ton nom"),tel=champ("Téléphone",25),ville=champ("Ville"),salle=champ("Nom de la salle");
+  const creer=async()=>{const n=ne.value.trim();if(!n)return msg("Écris le nom de l’entreprise.");
+    const c=nouveauCode();
+    try{await setDoc(doc(fs,"entreprises/"+u.uid),{nom:n,code:c});await setDoc(doc(fs,"codes/"+c),{eid:u.uid});await setDoc(doc(fs,"users/"+u.uid),{eid:u.uid});location.reload()}catch(e){msg("Création impossible.")}};
+  const rejoindre=async()=>{const c=code.value.trim().toUpperCase(),d={nom:nom.value.trim(),tel:tel.value.trim(),ville:ville.value.trim(),salle:salle.value.trim()};
+    if(!c||Object.values(d).some(x=>!x))return msg("Remplis tous les champs.");
+    try{const k=await getDoc(doc(fs,"codes/"+c));if(!k.exists())return msg("Code d’entreprise inconnu.");const eid=k.data().eid;
+      await setDoc(doc(fs,"users/"+u.uid),{eid});await setDoc(doc(fs,"entreprises/"+eid+"/membres/"+u.uid),{...d,code:c,email:u.email,verifie:u.emailVerified,statut:"attente",t:Date.now()});location.reload()}catch(e){msg("Demande impossible.")}};
+  gate(info?el("p",{class:"mut"},info):"",carte(el("b",{},"Créer une entreprise"),ligne(ne),ligne(el("button",{onclick:creer},"Créer"))),
+    carte(el("b",{},"Rejoindre une entreprise"),...[code,nom,tel,ville,salle].map(ligne),ligne(el("button",{onclick:rejoindre},"Envoyer la demande"))))};
 let started=false;
 onAuthStateChanged(auth,async u=>{
   $("#out").hidden=!u;
   if(!u){started=false;return loginUI()}
   if(started)return;started=true;msg("");
   try{
-    const uid=u.uid,ad=await getDoc(doc(fs,"config/admin"));
-    if(!ad.exists()){gate(el("div",{class:"card"},el("b",{},"Première utilisation"),el("p",{class:"mut"},"Aucun siège général n’est défini. Si tu diriges l’entreprise, touche le bouton ci-dessous."),el("button",{onclick:()=>setDoc(doc(fs,"config/admin"),{uid}).then(()=>location.reload(),()=>msg("Impossible : vérifie les règles de sécurité."))},"Devenir le siège général")));return}
-    if(ad.data().uid===uid){main(uid,true);return}
-    const pr=doc(fs,"profils/"+uid);
-    if(!(await getDoc(pr)).exists())await setDoc(pr,{email:u.email,statut:"attente",t:Date.now()});
+    const uid=u.uid,us=await getDoc(doc(fs,"users/"+uid));
+    if(!us.exists())return accueil(u);
+    const eid=us.data().eid,ent=async()=>(await getDoc(doc(fs,"entreprises/"+eid))).data();
+    if(eid===uid){const e=await ent();base="entreprises/"+eid+"/";main(uid,true,e);return}
     let run=false;
-    onSnapshot(pr,s=>{const st=s.exists()?s.data().statut:"attente";
-      if(st==="actif"){if(!run){run=true;main(uid,false)}}
-      else gate(el("div",{class:"card"},el("b",{},st==="refuse"?"Accès refusé":"En attente d’approbation"),el("p",{class:"mut"},st==="refuse"?"Le siège général a refusé cette demande.":"Ton compte est créé. Le siège général doit l’approuver avant que tu puisses utiliser le site. Reviens plus tard.")))});
+    onSnapshot(doc(fs,"entreprises/"+eid+"/membres/"+uid),async s=>{const st=s.exists()?s.data().statut:null;
+      if(run){if(st!=="actif"&&!s.metadata.fromCache)location.reload();return}
+      if(st==="actif"){run=true;const e=await ent();base="entreprises/"+eid+"/";main(uid,false,e)}
+      else if(st==="attente")gate(carte(el("b",{},"En attente d’approbation"),el("p",{class:"mut"},"Ta demande a été envoyée à l’entreprise.")));
+      else accueil(u,st==="refuse"?"Ta demande a été refusée. Tu peux en envoyer une nouvelle.":"Tu n’as plus accès à cette entreprise. Tu peux redemander l’accès avec son code.")},()=>msg("Accès impossible."));
   }catch(e){msg("Connexion impossible. Vérifie internet puis recharge la page.")}
 });
 </script>
